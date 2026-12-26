@@ -1,9 +1,7 @@
 # mCaffeine_FDE — PEP Brands Purchase Order Portal
 
-- **Name:** Renamgi Prasanth & Prabhath Vemula
-- **Admission Number:** `23JE0806` & `23JE0721`
-- **Live URL:** [https://two3je0721-mcaffeine-fde.onrender.com](https://two3je0721-mcaffeine-fde.onrender.com) (Health: [`/health`](https://two3je0721-mcaffeine-fde.onrender.com/health))
-- **GitHub Repo:** - [PO_Management_System](https://github.com/prasanthrenamgi/PO_Management_System)
+- **Live URL:** [https://mcaffeine-fde.onrender.com](https://two3je0721-mcaffeine-fde.onrender.com) (Health: [`/health`](https://two3je0721-mcaffeine-fde.onrender.com/health))
+- **GitHub Repo:** [PO_Management_System](https://github.com/prasanthrenamgi/PO_Management_System)
 
 ---
 
@@ -43,6 +41,7 @@ flowchart TD
 ```
 
 **Request Journey (Upload → Validation → Approval):**
+
 1. **Upload (`POST /upload` or `/api/pos/upload`):** `ensure_can_create_po` verifies Creator role; enforces ≤5 MB limit; `extract_po_from_pdf` extracts text via `pypdf` / `pdfminer.six` and runs readability + L1/L2 parsing.
 2. **Validation & Storage:** `validate_po_data` runs all 5 checks (Required fields, Valid positive numbers, Line maths `qty × unit_price = line_total` within ±₹1, PO total maths within ±₹1, Duplicate PO check). Original PDF bytes are uploaded to Supabase Storage (`po-documents`), and a `DRAFT` PO + `CREATED` `POAction` are saved.
 3. **Submit (`POST /pos/{id}/submit`):** Verifies ownership (`ensure_can_submit_po`), re-runs all 5 checks server-side (`422` if invalid), atomically transitions `DRAFT`/`REJECTED → SUBMITTED`, and logs `SUBMITTED`/`RESUBMITTED`.
@@ -53,6 +52,7 @@ flowchart TD
 ## 4. Readable vs Unreadable PDF Detection & OCR Path
 
 In `app/pdf_parser.py`, `assess_text_readability(text)` classifies extracted text before parsing:
+
 - **Empty / Scanned (`unreadable_scan`):** Triggered if extracted non-whitespace text has `< 30` characters.
 - **Garbled Font Encoding (`unreadable_garbled`):** Triggered when the ratio of broken ToUnicode CMap characters (`_GARBLED_CHARS` such as `×÷¿«°±...`) is high or alphanumeric/PO keyword density (`purchase`, `order`, `po`, `vendor`, `total`, `sku`, etc.) is too low. Unreadable PDFs never auto-populate corrupted data and instead prompt manual entry.
 - **How I would add OCR:** Render pages to PNGs via `pypdfium2` (no system Poppler dependency) and run `pytesseract.image_to_string()` when `assess_text_readability()` returns `unreadable_scan` or `unreadable_garbled`, feeding the OCR text back through the same regex/line-item extractor with an `"ocr_fallback"` extraction badge.
@@ -70,53 +70,26 @@ In `app/pdf_parser.py`, `assess_text_readability(text)` classifies extracted tex
 
 ---
 
-## 6. Key Decisions, Libraries & Starter Template
+## Developers
 
-- **Starter Template:** None — built from scratch.
-- **Integer Paise Arithmetic (`BigInteger`):** All currency amounts are parsed via `Decimal` into integer paise (`1 INR = 100 paise`) in `app/validation.py` to eliminate floating-point rounding drift.
-- **Libraries:** `fastapi`, `uvicorn`, `jinja2`, `sqlalchemy` + `pg8000` (pure-Python PostgreSQL driver compatible with Supabase Transaction Pooler), `bcrypt` + `itsdangerous` (HMAC signed HttpOnly cookies), `httpx` (Supabase Storage REST API), `pypdf` + `pdfminer.six`, Tailwind CSS CDN.
+Lead Developer — Renamgi Prasanth
 
----
+Primary development and implementation
 
-## 7. Running Locally
+Backend development and API integration
 
-```bash
-git clone https://github.com/PRABHATHVEMULA/23JE0721_mCaffeine_FDE.git
-cd 23JE0721_mCaffeine_FDE
-python -m venv .venv
-.venv\Scripts\activate          # Windows (or source .venv/bin/activate on macOS/Linux)
-pip install -r requirements.txt
-cp .env.example .env            # Configure DATABASE_URL / STORAGE_BACKEND=local for dev
-uvicorn app.main:app --reload --port 8000
-```
+PDF extraction and validation logic
 
-Run the automated test suite:
-```bash
-pytest -q
-```
+Database design and workflow implementation
 
----
+Testing, debugging, and deployment
 
-## 8. Known Limitations & Next Steps
+Contributor — Prabhath Vemula
 
-- **Render Free Tier Cold Start:** The free web service spins down after 15 minutes of inactivity (~50s wake-up on the first request).
-- **No OCR Pipeline Yet:** Scanned or garbled PDFs safely fall back to manual entry rather than running Tesseract OCR.
-- **Schema Management:** Uses `Base.metadata.create_all` at startup; production scaling should introduce Alembic migrations and background job queues for large PDF batches.
+Project collaboration and contribution
 
----
+Support during project development
 
-## 9. Screenshots & AI Session
+Project: mCaffeine_FDE — PEP Brands Purchase Order Portal
 
-| Login Screen | Creator Dashboard |
-|---|---|
-| ![Login](docs/screenshots/01_login.png) | ![Creator Dashboard](docs/screenshots/02_creator_dashboard.png) |
-
-| Clean Manual PO Form | Rejected PO & 5 Validation Checks |
-|---|---|
-| ![Manual PO](docs/screenshots/03_fresh_manual_po.png) | ![Rejected PO](docs/screenshots/04_rejected_po.png) |
-
-| Approved PDF PO (`sample_1_digital.pdf`) | Approver Dashboard (`@approver1`) |
-|---|---|
-| ![Approved PO](docs/screenshots/05_approved_pdf_po.png) | ![Approver Dashboard](docs/screenshots/06_approver_dashboard.png) |
-
-- **AI Transcript:** Complete unedited session export in [`/ai-session/transcript.md`](./ai-session/transcript.md) and summary in [`/ai-session/README.md`](./ai-session/README.md).
+Institution: IIT (ISM) Dhanbad
