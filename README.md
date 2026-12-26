@@ -70,26 +70,8 @@ In `app/pdf_parser.py`, `assess_text_readability(text)` classifies extracted tex
 
 ---
 
-## Developers
+## 👨‍💻 Developers
 
-Lead Developer — Renamgi Prasanth
+- **Renamgi Prasanth** – Led the end-to-end design and development of the project, handling core frontend and backend implementation, database integration, PDF extraction, validation logic, workflow management, testing, and deployment.
 
-Primary development and implementation
-
-Backend development and API integration
-
-PDF extraction and validation logic
-
-Database design and workflow implementation
-
-Testing, debugging, and deployment
-
-Contributor — Prabhath Vemula
-
-Project collaboration and contribution
-
-Support during project development
-
-Project: mCaffeine_FDE — PEP Brands Purchase Order Portal
-
-Institution: IIT (ISM) Dhanbad
+- **Prabhath Vemula** – Collaborated on the project and contributed to its development and overall implementation.
