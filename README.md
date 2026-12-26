@@ -1,7 +1,7 @@
-# 23JE0721_mCaffeine_FDE — PEP Brands Purchase Order Portal
+# mCaffeine_FDE — PEP Brands Purchase Order Portal
 
-- **Name:** Prabhath Vemula
-- **Admission Number:** `23JE0721`
+- **Name:** Renamgi Prasanth & Prabhath Vemula
+- **Admission Number:** `23JE0806` & `23JE0721`
 - **Live URL:** [https://two3je0721-mcaffeine-fde.onrender.com](https://two3je0721-mcaffeine-fde.onrender.com) (Health: [`/health`](https://two3je0721-mcaffeine-fde.onrender.com/health))
 - **GitHub Repo:** [https://github.com/PRABHATHVEMULA/23JE0721_mCaffeine_FDE](https://github.com/PRABHATHVEMULA/23JE0721_mCaffeine_FDE)
 
